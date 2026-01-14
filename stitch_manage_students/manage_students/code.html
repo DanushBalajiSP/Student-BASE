@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manage Students</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1E2736",
+                        "surface-light": "#FFFFFF",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* iOS-like scrollbar hiding */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+<!-- Mobile Container -->
+<div class="relative flex flex-col mx-auto w-full min-h-screen max-w-md bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+<!-- Sticky Header -->
+<header class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+<!-- Top Bar -->
+<div class="flex items-center justify-between px-4 pt-4 pb-2">
+<button aria-label="Go back" class="flex items-center justify-center p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-primary">
+<span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+</button>
+<h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Manage Students</h1>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-3 pb-4">
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 dark:text-[#92a4c9]">search</span>
+</div>
+<input aria-label="Search students" class="block w-full p-3 pl-10 text-sm rounded-xl border-none ring-1 ring-slate-200 dark:ring-slate-700 bg-surface-light dark:bg-[#232f48] placeholder-slate-400 dark:placeholder-[#92a4c9] text-slate-900 dark:text-white focus:ring-2 focus:ring-primary focus:outline-none transition-all shadow-sm" placeholder="Search by name or ID..." type="text"/>
+</div>
+</div>
+</header>
+<!-- Main Content List -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-24">
+<!-- List Header / Count -->
+<div class="px-5 py-3 flex justify-between items-center">
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#92a4c9]">Students (24)</p>
+<button class="text-xs font-medium text-primary hover:text-blue-400">Select Multiple</button>
+</div>
+<ul class="flex flex-col space-y-1 px-2">
+<!-- Item 1: High Risk -->
+<li class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white dark:hover:bg-surface-dark transition-colors duration-200 cursor-pointer relative overflow-hidden">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center shadow-sm" data-alt="Portrait of Sarah Jenkins smiling" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1-v6rCmW11lrb8o1XsA9D0YvzuNgaSMOBXlhmnk_wqIHYEVgr0ypwbY0VHnK5qF0mIfRvBLrYsGRMnEWPez2kH1Im52Q_wVSUH0Z-qgdeFWWR5JEHql-PWKwZ_rOVDjyC1ypTHWGyADVwU7xq3FaDEq6UqUZXkHUsF_a2S_PGvSJLwt1NAMqEoJKIhoXdqFEQLfh95ogl8nQZWRCu0fvjl1sHrlL91qO779b62nEhVaijtTV4lBTb2eJZopIkoqA20Agk0jCwcrY');"></div>
+<span class="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-red-500" title="High Risk"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-center">
+<p class="text-base font-semibold truncate text-slate-900 dark:text-white">Sarah Jenkins</p>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] truncate">ID: 90210 • Computer Science</p>
+</div>
+<button aria-label="Remove student" class="shrink-0 flex items-center justify-center h-10 w-10 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</button>
+</li>
+<!-- Item 2: Low Risk -->
+<li class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white dark:hover:bg-surface-dark transition-colors duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center shadow-sm" data-alt="Portrait of Michael Chen in a suit" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDuo9k5qMY3sJk8frQ_sauGS3YM5zXNn5ZeH57XYE0BLUQSOMz9SkVm4UB7aZp1nfnBuvwYO9maDCnDWZwoMwmMXYglEz78w4yLhx9HSEgAmqKCwD3amieMzgssmq7TpvIpFFfylYRETAKI8uEF_PHs4wNpjHP4IEAGLM0mr3SRPTXL4BFWPVwyhgOYdDHsRVx-tTGkn70sI9uXIHPU5ARG9TzpcFuQxpr4BX7VSue5jyawVvb3yJyJLR7G5E-DBDSJtQezlpD4L7Q');"></div>
+<span class="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-green-500" title="Low Risk"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-center">
+<p class="text-base font-semibold truncate text-slate-900 dark:text-white">Michael Chen</p>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] truncate">ID: 90211 • Engineering</p>
+</div>
+<button aria-label="Remove student" class="shrink-0 flex items-center justify-center h-10 w-10 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</button>
+</li>
+<!-- Item 3: Medium Risk -->
+<li class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white dark:hover:bg-surface-dark transition-colors duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center shadow-sm" data-alt="Portrait of Jessica Alba looking serious" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5nnK77P0VpEsYyxGtOT6MmnxDCJCVArSMAsO-NJyfOc0J_SVTWBhE_gRrOMPJFtFySBfWfAMK9iAURyU71r6u6cwhNGV2wTayzZe9Y8l4Tw_YGyGtWBAgE1CJicNKYyw4p33yBSf6AztygnpEptc7xAW3hm_WDnHjLGgS4aa118D2mC-6LaPAO5IWG4igCRF32uvHl9rcdIHJ55oA7fL7TpoFOJXJRHm30MOneWdVA5EcEF7cApEodoDXuNoZPfr5AIn2c7fOSP0');"></div>
+<span class="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-yellow-500" title="Medium Risk"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-center">
+<p class="text-base font-semibold truncate text-slate-900 dark:text-white">Jessica Alba</p>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] truncate">ID: 90212 • Mathematics</p>
+</div>
+<button aria-label="Remove student" class="shrink-0 flex items-center justify-center h-10 w-10 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</button>
+</li>
+<!-- Item 4: Low Risk -->
+<li class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white dark:hover:bg-surface-dark transition-colors duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center shadow-sm" data-alt="Portrait of David Kim wearing glasses" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBTVNMNJgpB8hObaAvCOlYqS2N7DwalJTJag9T_bLJSh7mAsrBtumV7711VNr-f25thFGk3va9gSwHXPXjURqtzt0cNt4F9caMVUGUu1ahGEmCEIPhMOZLSE6NGfe5I_LuRjJ02vVj0k3EJ3a6GiJAgF1uoP9l4JJ7XXk_bUTsSW8BLv_BixCbLgBouGtNbBqXvSXhj33I9VmSwQGgr4X9S1agDMUXYwG_1JogIj1ulfRPx--RD_Imp4i-QMgUITIce0PE0FAmqlfw');"></div>
+<span class="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-green-500" title="Low Risk"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-center">
+<p class="text-base font-semibold truncate text-slate-900 dark:text-white">David Kim</p>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] truncate">ID: 90213 • Physics</p>
+</div>
+<button aria-label="Remove student" class="shrink-0 flex items-center justify-center h-10 w-10 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</button>
+</li>
+<!-- Item 5: High Risk -->
+<li class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white dark:hover:bg-surface-dark transition-colors duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center shadow-sm" data-alt="Portrait of Emily Rose" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfjnensGckesQv4KMLzCXzQykHqgqDCJImcJKxXlk0ocfwkRh2qKCoEfW_rkvwNKb4IwYGZthTSe2CgMp1kPv62v1f6_JEC-zGoGO5oydLB3D3nHANR6tcWXlxcwlK2G1oHaA9LctPSoIIW3J31JlkwoJ_Z-Xvsoqobd-Ud-n0lhqc80I3a9_-j-iLNxZS853_Z_qAene5-6oowow6Ne8ydydrQTP2t0RrQqGrtGxWtbZk74KdH4BCBG22IZy3qT4j5Pkd6pPXThw');"></div>
+<span class="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-red-500" title="High Risk"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-center">
+<p class="text-base font-semibold truncate text-slate-900 dark:text-white">Emily Rose</p>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] truncate">ID: 90214 • Psychology</p>
+</div>
+<button aria-label="Remove student" class="shrink-0 flex items-center justify-center h-10 w-10 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</button>
+</li>
+<!-- Item 6: Medium Risk -->
+<li class="group flex items-center gap-4 p-3 rounded-2xl hover:bg-white dark:hover:bg-surface-dark transition-colors duration-200 cursor-pointer">
+<div class="relative shrink-0">
+<div class="h-14 w-14 rounded-full bg-cover bg-center shadow-sm" data-alt="Portrait of Marcus Johnson" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDX1ChhXt-6WtH65AMqBXacL4-9c1WKcF_rlrekGV7iYvbBZravO_rj5Dlh17048uaeduYmEAl0LrNq3UUFT-fvb-heQomuBcqjkTgnKega12NDwS90nN7yZKmhmuN26Ls7T9AJ-uWeocDALdVtgxShRAcBSuxrXYun8AXMW_HK3GX-TbO3-ObbIYcQuXnzz5PD4-SQc1kB9rRwIu7gR49AGUM4I3O0mWis7w7bF7TJh8B5hH9Ts65XlO4I0ffUtA2mUxBvjOkC8JI');"></div>
+<span class="absolute bottom-0 right-0 block h-3.5 w-3.5 rounded-full ring-2 ring-background-light dark:ring-background-dark bg-yellow-500" title="Medium Risk"></span>
+</div>
+<div class="flex flex-col flex-1 min-w-0 justify-center">
+<p class="text-base font-semibold truncate text-slate-900 dark:text-white">Marcus Johnson</p>
+<p class="text-sm text-slate-500 dark:text-[#92a4c9] truncate">ID: 90215 • Business Admin</p>
+</div>
+<button aria-label="Remove student" class="shrink-0 flex items-center justify-center h-10 w-10 rounded-full text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">
+<span class="material-symbols-outlined text-[24px]">delete</span>
+</button>
+</li>
+</ul>
+<!-- End of List Spacer -->
+<div class="h-24"></div>
+</main>
+<!-- Floating Action Button (FAB) -->
+<div class="absolute bottom-6 right-6 z-30">
+<button aria-label="Add Student" class="flex items-center justify-center h-14 w-14 rounded-full bg-primary shadow-lg shadow-primary/40 hover:scale-105 active:scale-95 transition-transform duration-200 text-white">
+<span class="material-symbols-outlined text-[32px]">add</span>
+</button>
+</div>
+<!-- Optional: Confirmation Modal Overlay (Hidden by default, shown here for structure completeness if needed via JS later) -->
+<!-- 
+        <div class="absolute inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+            <div class="w-full max-w-sm bg-surface-light dark:bg-[#232f48] rounded-2xl p-6 shadow-2xl mb-4">
+                <h3 class="text-lg font-bold mb-2 text-slate-900 dark:text-white">Remove Student?</h3>
+                <p class="text-slate-500 dark:text-slate-300 mb-6">Are you sure you want to remove Sarah Jenkins from the database? This action cannot be undone.</p>
+                <div class="flex flex-col gap-3">
+                    <button class="w-full py-3 rounded-xl bg-red-500 text-white font-semibold hover:bg-red-600">Remove</button>
+                    <button class="w-full py-3 rounded-xl bg-transparent border border-slate-200 dark:border-slate-600 text-slate-900 dark:text-white font-medium hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+                </div>
+            </div>
+        </div> 
+        -->
+</div>
+</body></html>

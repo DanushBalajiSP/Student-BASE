@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student List Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2232",
+                        "text-secondary-light": "#64748b",
+                        "text-secondary-dark": "#94a3b8",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white pb-24">
+<!-- Header -->
+<div class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+<div class="flex items-center p-4 justify-between max-w-md mx-auto w-full">
+<div class="flex flex-col">
+<h2 class="text-xl font-bold leading-tight tracking-tight">Student Performance</h2>
+<span class="text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark">Fall Semester 2024</span>
+</div>
+<button class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-gray-700">
+<div class="bg-center bg-no-repeat bg-cover rounded-full h-8 w-8" data-alt="Professor profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCke1S6aFlRSirzAr5Cy3J8dXKzVIa6YTNIZVNHRnvVaNS8NuJPdLfq-heMQ2vjKDF-4664qc_YXDSSamRkPyYCCktys0ppJsqYIX_D4hl9HyR1SW3rqTnAlYaLFNMnESXnZQtT1vbx-jJKTcRbLVcRql9ajPdhZ9G1eOMPkjPqEpBQQekKtpN1QHIfNSkKU3xN9bKCGpfkK0OR-FaRDOK3XAuNc7qmqClwmWr4kj8T-ml6BAy_AMHKJtP4M4dRYDcW2uTDRzCoiXI");'></div>
+</button>
+</div>
+</div>
+<div class="max-w-md mx-auto w-full px-4 flex flex-col gap-5 pt-4">
+<!-- Search Bar -->
+<div class="w-full">
+<label class="flex flex-col w-full h-12">
+<div class="relative flex w-full flex-1 items-center rounded-xl h-full shadow-sm">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-gray-700 bg-card-light dark:bg-card-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 pl-11 text-base font-normal leading-normal transition-all" placeholder="Search by name or ID..." value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary pl-5 pr-5 shadow-md shadow-primary/20 transition-transform active:scale-95">
+<p class="text-white text-sm font-medium leading-normal">All</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-light dark:bg-card-dark border border-gray-200 dark:border-gray-700 pl-4 pr-4 transition-transform active:scale-95">
+<span class="size-2 rounded-full bg-red-500"></span>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">At Risk</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-light dark:bg-card-dark border border-gray-200 dark:border-gray-700 pl-4 pr-4 transition-transform active:scale-95">
+<span class="size-2 rounded-full bg-yellow-500"></span>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">Stable</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-card-light dark:bg-card-dark border border-gray-200 dark:border-gray-700 pl-4 pr-4 transition-transform active:scale-95">
+<span class="size-2 rounded-full bg-emerald-500"></span>
+<p class="text-slate-600 dark:text-slate-300 text-sm font-medium leading-normal">High Performer</p>
+</button>
+</div>
+<!-- List Header -->
+<div class="flex items-center justify-between pt-2">
+<h3 class="text-sm font-bold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark">Students (24)</h3>
+<button class="flex items-center gap-1 text-primary text-sm font-medium hover:text-primary/80">
+<span>Sort by Risk</span>
+<span class="material-symbols-outlined text-[18px]">sort</span>
+</button>
+</div>
+<!-- Student Cards List -->
+<div class="flex flex-col gap-4">
+<!-- Card 1: Critical Risk -->
+<div class="group relative flex flex-col gap-4 rounded-2xl bg-card-light dark:bg-card-dark p-4 shadow-sm border-l-4 border-red-500 dark:border-red-500 border-y border-r border-gray-100 dark:border-gray-800 transition-all hover:shadow-md active:scale-[0.99]">
+<div class="flex justify-between items-start">
+<div class="flex items-start gap-3">
+<div class="relative shrink-0">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 ring-2 ring-gray-100 dark:ring-gray-700" data-alt="Portrait of Alex Johnson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAMhoUjiHX_xe0IrcrqTNUkXOKR5iXZhvpRwwCw7uiTDCZAsDA4Ls100K8moOrY1SttTFd6qXHpKYyOb50xM99gqqq7T7qWyN8L9ECdtIiem8wAFnhCfDcVP2ZXliDR1qeQ_OBoWKGwpidpUhcJHIwsTXLm72XYRKwxCe-JJv9VSVXEgokuGNoSkX8Ux1DpCrKgZG2ctwfbq2Ds5pzQofZhGF__WRvsYCj6GiTZrKCqL_PgdYI5A1AsF7mqW6w77EUAztB5xhvJ2nA");'></div>
+<div class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-card-light dark:bg-card-dark ring-1 ring-gray-200 dark:ring-gray-700">
+<span class="material-symbols-outlined text-[14px] text-red-500 font-bold">warning</span>
+</div>
+</div>
+<div class="flex flex-col">
+<h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Alex Johnson</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium mb-1.5">ID: 2023-4421</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-red-50 dark:bg-red-500/10 px-2 py-1 text-xs font-semibold text-red-600 dark:text-red-400 ring-1 ring-inset ring-red-500/20">At Risk</span>
+<span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Computer Science</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="relative flex items-center justify-center">
+<!-- SVG Circular Progress for Risk Score -->
+<svg class="h-14 w-14 -rotate-90 transform" viewbox="0 0 36 36">
+<path class="text-gray-100 dark:text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-red-500 drop-shadow-sm" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-red-500">
+<span class="text-xs font-bold">82%</span>
+</div>
+</div>
+<span class="text-[10px] font-medium uppercase tracking-wide text-text-secondary-light dark:text-text-secondary-dark">Risk Score</span>
+</div>
+</div>
+<!-- Action Row -->
+<div class="flex items-center justify-between border-t border-gray-100 dark:border-gray-800 pt-3 mt-1">
+<div class="flex -space-x-2 overflow-hidden">
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark" title="Attendance Alert">event_busy</span>
+<span class="material-symbols-outlined text-[18px] text-text-secondary-light dark:text-text-secondary-dark ml-3" title="Grade Drop">trending_down</span>
+</div>
+<button class="text-primary text-xs font-semibold flex items-center gap-1 hover:underline">
+                        View Profile <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Stable -->
+<div class="group relative flex items-center gap-4 rounded-2xl bg-card-light dark:bg-card-dark p-4 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md active:scale-[0.99]">
+<div class="flex flex-1 items-start gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 ring-1 ring-gray-100 dark:ring-gray-700" data-alt="Portrait of Sarah Williams" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDio3XVPps2yjb_4Y4zLVs3SDX8cackgM9O6WWE0xwrKk8EC1hIhkFrcIQIFwGTckZm6XW-h98hPqOiMkH5Jyb6p_iaFzR-_93jWOz6kVcixLKWfEIKW4aAcAZaG3JuFzNxD6lqX-_Elz16Rxt-HDbA79_GNfKBGeuvBUrHEk7Is_weYgpzCRZg2WcVW430oMHqAH3bz7uzJaR_LH_vhooPfnHVXd7LvWlDvuQ2ZGsvFF5jSDVAFSUlxIwKa8z2ITgXTYWBpcn8BgU");'></div>
+<div class="flex flex-col justify-center h-full pt-1">
+<h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Sarah Williams</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium mb-1">ID: 2023-9912</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-yellow-50 dark:bg-yellow-500/10 px-2 py-1 text-xs font-semibold text-yellow-600 dark:text-yellow-400 ring-1 ring-inset ring-yellow-500/20">Stable</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<div class="relative flex items-center justify-center">
+<svg class="h-12 w-12 -rotate-90 transform" viewbox="0 0 36 36">
+<path class="text-gray-100 dark:text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-yellow-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="45, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-slate-900 dark:text-white">
+<span class="text-[10px] font-bold">45%</span>
+</div>
+</div>
+<span class="text-[9px] font-medium uppercase tracking-wide text-text-secondary-light dark:text-text-secondary-dark">Risk</span>
+</div>
+</div>
+<!-- Card 3: High Performer -->
+<div class="group relative flex items-center gap-4 rounded-2xl bg-card-light dark:bg-card-dark p-4 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md active:scale-[0.99]">
+<div class="flex flex-1 items-start gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 ring-1 ring-gray-100 dark:ring-gray-700" data-alt="Portrait of Michael Chen" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJwD3DjjtTZxx8L3OU64O1g6NPGr3B_a88EbJqQTp9XzChqACzHx85creotQJ5jhj-G6z4H1pXQE6BCMdb15IcCRhibCcwwVV2kqQew9oNEbfKLmOccY4c1VgwR4MQ8EvZ_LyqqxCa__eB8t-juVYHnsOrdkitSht4V1HKFXhMDf8Dz2QVHkqox7eNX5ifFNVM1_Zld0JATAPIcyz8HZ1jtFWn47SW8OErBflMiYkfCRaGbcFNbMJmNmgiFJBvfU3exN1DOmoqMzU");'></div>
+<div class="flex flex-col justify-center h-full pt-1">
+<h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Michael Chen</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium mb-1">ID: 2023-1029</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-emerald-50 dark:bg-emerald-500/10 px-2 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 ring-1 ring-inset ring-emerald-500/20">High Performer</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<div class="relative flex items-center justify-center">
+<svg class="h-12 w-12 -rotate-90 transform" viewbox="0 0 36 36">
+<path class="text-gray-100 dark:text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-emerald-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="12, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-slate-900 dark:text-white">
+<span class="text-[10px] font-bold">12%</span>
+</div>
+</div>
+<span class="text-[9px] font-medium uppercase tracking-wide text-text-secondary-light dark:text-text-secondary-dark">Risk</span>
+</div>
+</div>
+<!-- Card 4: At Risk -->
+<div class="group relative flex items-center gap-4 rounded-2xl bg-card-light dark:bg-card-dark p-4 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md active:scale-[0.99]">
+<div class="flex flex-1 items-start gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 ring-1 ring-gray-100 dark:ring-gray-700" data-alt="Portrait of Jessica Davis" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArNib237pKxm9IzcxSHjLfwqid4MLlXlJY2GeqZ92hP3MQRhyVxrxWtEP1jvUWLdRURR055i1EoZhFvxExx1IoVBjTJhF8VnjDWRKCKFYxBJJxm2md3OsOtGLYJhZIKwlyahgkY-GZ9QwoaeHejcMFjPrqa7y05JFuJI37OQL-TtDezbb7ZtOsE3PFbpvF1JlnmfAGISD-Crxhw__TuDUzKIL_Jgm6DK_pDXDNYmL9CAzLoZx1-hQnLRfiIJBQm88GfeR2_237c3w");'></div>
+<div class="flex flex-col justify-center h-full pt-1">
+<h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">Jessica Davis</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium mb-1">ID: 2023-7722</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-red-50 dark:bg-red-500/10 px-2 py-1 text-xs font-semibold text-red-600 dark:text-red-400 ring-1 ring-inset ring-red-500/20">At Risk</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<div class="relative flex items-center justify-center">
+<svg class="h-12 w-12 -rotate-90 transform" viewbox="0 0 36 36">
+<path class="text-gray-100 dark:text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-red-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="78, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-red-600 dark:text-red-400">
+<span class="text-[10px] font-bold">78%</span>
+</div>
+</div>
+<span class="text-[9px] font-medium uppercase tracking-wide text-text-secondary-light dark:text-text-secondary-dark">Risk</span>
+</div>
+</div>
+<!-- Card 5: Stable -->
+<div class="group relative flex items-center gap-4 rounded-2xl bg-card-light dark:bg-card-dark p-4 shadow-sm border border-gray-100 dark:border-gray-800 transition-all hover:shadow-md active:scale-[0.99]">
+<div class="flex flex-1 items-start gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 ring-1 ring-gray-100 dark:ring-gray-700" data-alt="Portrait of David Kim" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCxp95_HClaT7s_PHsoEdNiJ4WyBCb3Jq2A6lW4jM8t30_EDqZMuUhfl834hARqOH6z533jovvFp0HmaBeeLT92JaFe7cNkiemhlGXpIRNckKR17JvJSvFE1SReEMwdtAf6-_Mw-MbkM3LSlzXeFFEAJHBceHImrnfx7r8PcpUMwbqrOvuNg03xymQqi0Dj2bZaIj_WKrYjxDQQOjV2GanNsxBL_cRidVNcAmeZLVEr1lBJjAGJtELEkBytt6pkGup_egwiJw9pPL8");'></div>
+<div class="flex flex-col justify-center h-full pt-1">
+<h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">David Kim</h3>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium mb-1">ID: 2023-3391</p>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-yellow-50 dark:bg-yellow-500/10 px-2 py-1 text-xs font-semibold text-yellow-600 dark:text-yellow-400 ring-1 ring-inset ring-yellow-500/20">Stable</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<div class="relative flex items-center justify-center">
+<svg class="h-12 w-12 -rotate-90 transform" viewbox="0 0 36 36">
+<path class="text-gray-100 dark:text-gray-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-yellow-500" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="35, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-slate-900 dark:text-white">
+<span class="text-[10px] font-bold">35%</span>
+</div>
+</div>
+<span class="text-[9px] font-medium uppercase tracking-wide text-text-secondary-light dark:text-text-secondary-dark">Risk</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 right-6 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/30 transition-transform active:scale-90 hover:bg-primary/90">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+<!-- Bottom Navigation -->
+<div class="fixed bottom-0 z-40 w-full bg-card-light/90 dark:bg-card-dark/90 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 pb-safe">
+<div class="flex items-center justify-around h-20 max-w-md mx-auto">
+<div class="flex flex-col items-center justify-center gap-1 text-primary w-16">
+<span class="material-symbols-outlined filled text-[26px]" style="font-variation-settings: 'FILL' 1">dashboard</span>
+<span class="text-[10px] font-medium">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-text-secondary-light dark:text-text-secondary-dark w-16 transition-colors hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined text-[26px]">analytics</span>
+<span class="text-[10px] font-medium">Analytics</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-text-secondary-light dark:text-text-secondary-dark w-16 transition-colors hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+<span class="text-[10px] font-medium">Students</span>
+</div>
+<div class="flex flex-col items-center justify-center gap-1 text-text-secondary-light dark:text-text-secondary-dark w-16 transition-colors hover:text-slate-900 dark:hover:text-white">
+<span class="material-symbols-outlined text-[26px]">settings</span>
+<span class="text-[10px] font-medium">Settings</span>
+</div>
+</div>
+</div>
+</body></html>

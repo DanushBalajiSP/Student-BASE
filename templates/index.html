@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Student List Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#135bec", "background-light": "#f6f6f8", "background-dark": "#101622", "card-light": "#ffffff", "card-dark": "#1a2232", "text-secondary-light": "#64748b", "text-secondary-dark": "#94a3b8" },
+                    fontFamily: { "display": ["Inter", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white pb-24">
+    <!-- Header -->
+    <div
+        class="sticky top-0 z-20 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+        <div class="flex items-center p-4 justify-between max-w-md mx-auto w-full">
+            <div class="flex flex-col">
+                <h2 class="text-xl font-bold leading-tight tracking-tight">Student Performance</h2>
+                <span class="text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark">Fall Semester
+                    2024</span>
+            </div>
+            <div class="relative">
+                <button id="profile-btn"
+                    class="flex size-10 shrink-0 items-center justify-center rounded-full bg-white dark:bg-card-dark shadow-sm border border-gray-100 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/50">
+                    <div class="bg-center bg-no-repeat bg-cover rounded-full h-8 w-8"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCke1S6aFlRSirzAr5Cy3J8dXKzVIa6YTNIZVNHRnvVaNS8NuJPdLfq-heMQ2vjKDF-4664qc_YXDSSamRkPyYCCktys0ppJsqYIX_D4hl9HyR1SW3rqTnAlYaLFNMnESXnZQtT1vbx-jJKTcRbLVcRql9ajPdhZ9G1eOMPkjPqEpBQQekKtpN1QHIfNSkKU3xN9bKCGpfkK0OR-FaRDOK3XAuNc7qmqClwmWr4kj8T-ml6BAy_AMHKJtP4M4dRYDcW2uTDRzCoiXI");'>
+                    </div>
+                </button>
+                <!-- Dropdown Menu -->
+                <div id="profile-dropdown"
+                    class="absolute right-0 mt-2 w-48 origin-top-right rounded-xl bg-white dark:bg-card-dark shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none hidden z-50">
+                    <div class="py-1">
+                        <a href="#"
+                            class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Your
+                            Profile</a>
+                        <a href="#"
+                            class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700">Settings</a>
+                        <a href="#" onclick="alert('Signed out (Simulated)'); return false;"
+                            class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100 dark:hover:bg-gray-700">Sign
+                            out</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-md mx-auto w-full px-4 flex flex-col gap-5 pt-4">
+        <!-- Search Bar -->
+        <div class="w-full">
+            <label class="flex flex-col w-full h-12">
+                <div class="relative flex w-full flex-1 items-center rounded-xl h-full shadow-sm">
+                    <div
+                        class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-text-secondary-light dark:text-text-secondary-dark">
+                        <span class="material-symbols-outlined text-[20px]">search</span>
+                    </div>
+                    <input id="search-input"
+                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50 border border-gray-200 dark:border-gray-700 bg-card-light dark:bg-card-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 pl-11 text-base font-normal leading-normal transition-all"
+                        placeholder="Search by name or ID..." value="" />
+                </div>
+            </label>
+        </div>
+
+        <!-- List Header -->
+        <div class="flex items-center justify-between pt-2">
+            <h3
+                class="text-sm font-bold uppercase tracking-wider text-text-secondary-light dark:text-text-secondary-dark">
+                Students ({{ students|length }})</h3>
+            <button id="sort-btn"
+                class="flex items-center gap-1 text-primary text-sm font-medium hover:text-primary/80">
+                <span>Sort by Risk</span>
+                <span class="material-symbols-outlined text-[18px]">sort</span>
+            </button>
+        </div>
+
+        <!-- Student Cards List -->
+        <div id="student-list" class="flex flex-col gap-4">
+            {% for student in students %}
+            <!-- Student Card -->
+            <a href="{{ url_for('dashboard', student_id=student.student_id) }}"
+                class="student-card group relative flex flex-col gap-4 rounded-2xl bg-card-light dark:bg-card-dark p-4 shadow-sm border-l-4 {{ student.bg_color }} border-y border-r border-gray-100 dark:border-gray-800 transition-all hover:shadow-md active:scale-[0.99]"
+                data-name="{{ student.name|lower }}" data-id="{{ student.student_id }}"
+                data-risk="{{ student.risk_score }}">
+                <div class="flex justify-between items-start">
+                    <div class="flex items-start gap-3">
+                        <div class="relative shrink-0">
+                            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-14 w-14 ring-2 ring-gray-100 dark:ring-gray-700"
+                                style='background-image: url("{{ student.photo_url }}");'></div>
+                            {% if student.risk_score >= 75 %}
+                            <div
+                                class="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-card-light dark:bg-card-dark ring-1 ring-gray-200 dark:ring-gray-700">
+                                <span
+                                    class="material-symbols-outlined text-[14px] text-red-500 font-bold">warning</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                        <div class="flex flex-col">
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white leading-tight">{{ student.name
+                                }}</h3>
+                            <p
+                                class="text-text-secondary-light dark:text-text-secondary-dark text-xs font-medium mb-1.5">
+                                ID: {{ student.student_id }}</p>
+                            <div class="flex items-center gap-2">
+                                <span
+                                    class="inline-flex items-center rounded-md {{ student.bg_color }}/10 px-2 py-1 text-xs font-semibold {{ student.text_color }} ring-1 ring-inset {{ student.bg_color }}/20">{{
+                                    student.risk_category }}</span>
+                                <span class="text-xs text-text-secondary-light dark:text-text-secondary-dark">{{
+                                    student.major }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-end gap-1">
+                        <div class="relative flex items-center justify-center">
+                            <!-- SVG Circular Progress for Risk Score -->
+                            <svg class="h-14 w-14 -rotate-90 transform" viewbox="0 0 36 36">
+                                <path class="text-gray-100 dark:text-gray-700"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-width="3"></path>
+                                <path class="{{ student.text_color }} drop-shadow-sm"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    fill="none" stroke="currentColor" stroke-dasharray="{{ student.risk_stroke }}"
+                                    stroke-linecap="round" stroke-width="3"></path>
+                            </svg>
+                            <div class="absolute flex flex-col items-center justify-center {{ student.text_color }}">
+                                <span class="text-xs font-bold">{{ student.risk_score }}%</span>
+                            </div>
+                        </div>
+                        <span
+                            class="text-[10px] font-medium uppercase tracking-wide text-text-secondary-light dark:text-text-secondary-dark">Risk
+                            Score</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div
+        class="fixed bottom-0 z-40 w-full bg-card-light/90 dark:bg-card-dark/90 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 pb-safe">
+        <div class="flex items-center justify-around h-20 max-w-md mx-auto">
+            <div class="flex flex-col items-center justify-center gap-1 text-primary w-16">
+                <span class="material-symbols-outlined filled text-[26px]"
+                    style="font-variation-settings: 'FILL' 1">dashboard</span>
+                <span class="text-[10px] font-medium">Home</span>
+            </div>
+            <a href="{{ url_for('manage') }}"
+                class="flex flex-col items-center justify-center gap-1 text-text-secondary-light dark:text-text-secondary-dark w-16 transition-colors hover:text-slate-900 dark:hover:text-white">
+                <span class="material-symbols-outlined text-[26px]">groups</span>
+                <span class="text-[10px] font-medium">Students</span>
+            </a>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-input');
+            const sortBtn = document.getElementById('sort-btn');
+            const studentList = document.getElementById('student-list');
+            let students = Array.from(document.querySelectorAll('.student-card'));
+            let sortDesc = true;
+
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                students.forEach(card => {
+                    const name = card.dataset.name;
+                    const id = card.dataset.id;
+                    if (name.includes(query) || id.includes(query)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+
+            sortBtn.addEventListener('click', () => {
+                // Re-fetch visible students or all students?
+                // Sort all students
+                students.sort((a, b) => {
+                    const riskA = parseInt(a.dataset.risk);
+                    const riskB = parseInt(b.dataset.risk);
+                    return sortDesc ? riskB - riskA : riskA - riskB;
+                });
+
+                // Re-append in sorted order
+                students.forEach(card => studentList.appendChild(card));
+                sortDesc = !sortDesc;
+
+                // Update icon (optional visual feedback)
+                const icon = sortBtn.querySelector('.material-symbols-outlined');
+                // icon.textContent = sortDesc ? 'sort' : 'swap_vert'; 
+            });
+
+            // Profile Dropdown Logic
+            const profileBtn = document.getElementById('profile-btn');
+            const profileDropdown = document.getElementById('profile-dropdown');
+
+            profileBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                profileDropdown.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!profileBtn.contains(e.target) && !profileDropdown.contains(e.target)) {
+                    profileDropdown.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

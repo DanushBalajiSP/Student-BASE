@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Add New Student</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: { "primary": "#135bec", "background-light": "#f6f6f8", "background-dark": "#101622", "surface-dark": "#1E2736", "surface-light": "#FFFFFF" },
+                    fontFamily: { "display": ["Inter", "sans-serif"] },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white antialiased selection:bg-primary selection:text-white">
+    <div
+        class="relative flex flex-col mx-auto w-full min-h-screen max-w-md bg-background-light dark:bg-background-dark shadow-2xl overflow-hidden">
+        <header
+            class="sticky top-0 z-20 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+            <div class="flex items-center justify-between px-4 pt-4 pb-2">
+                <button onclick="window.history.back()"
+                    class="flex items-center justify-center p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors text-primary">
+                    <span class="material-symbols-outlined text-[24px]">arrow_back_ios_new</span>
+                </button>
+                <h1 class="text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Add Student</h1>
+            </div>
+        </header>
+        <main class="flex-1 p-6">
+            <form action="{{ url_for('add_student_post') }}" method="POST" class="flex flex-col gap-6">
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Full Name</label>
+                    <input type="text" name="name" required
+                        class="rounded-xl border-slate-200 bg-white text-slate-900 focus:ring-primary"
+                        placeholder="e.g. John Doe">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Student ID</label>
+                    <input type="text" name="student_id" required
+                        class="rounded-xl border-slate-200 bg-white text-slate-900 focus:ring-primary"
+                        placeholder="e.g. 2024-001">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold text-slate-700 dark:text-slate-300">Major</label>
+                    <select name="major" class="rounded-xl border-slate-200 bg-white text-slate-900 focus:ring-primary">
+                        <option>Computer Science</option>
+                        <option>Mathematics</option>
+                        <option>Physics</option>
+                        <option>Engineering</option>
+                        <option>Business Admin</option>
+                    </select>
+                </div>
+                <div class="p-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs">
+                    <span class="font-bold">Note:</span> Initial risk analysis will be generated automatically based on
+                    a simulated assessment.
+                </div>
+                <button type="submit"
+                    class="mt-4 w-full rounded-xl bg-primary py-4 text-white font-bold text-center shadow-lg shadow-primary/30 active:scale-95 transition-transform">
+                    Add Student
+                </button>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

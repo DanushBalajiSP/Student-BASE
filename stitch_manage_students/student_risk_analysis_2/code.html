@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Risk Analysis</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "surface-dark": "#1A2433", 
+                        "surface-light": "#FFFFFF",
+                        "risk-high": "#EF4444",
+                        "risk-med": "#F59E0B",
+                        "risk-low": "#10B981"
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for horizontal scrolling elements */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-x-hidden antialiased selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden pb-24 bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="sticky top-0 z-50 flex items-center justify-between p-4 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-slate-900 dark:text-white" style="font-size: 24px;">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-base font-bold leading-tight">Sarah Jenkins</h1>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">CS Major • ID: #29384</p>
+</div>
+<button class="flex size-10 items-center justify-center rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<!-- Avatar Placeholder -->
+<div class="h-8 w-8 rounded-full bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center text-white text-xs font-bold" data-alt="User Avatar Gradient">
+                    SJ
+                </div>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex flex-col gap-6 p-4">
+<!-- Risk Score Card (Hero) -->
+<section class="flex flex-col items-center justify-center rounded-2xl bg-surface-light dark:bg-surface-dark p-6 shadow-sm border border-slate-200 dark:border-slate-800/50">
+<div class="mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-risk-high animate-pulse" style="font-size: 20px;">warning</span>
+<h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dropout Probability</h2>
+</div>
+<div class="relative size-48">
+<svg class="size-full -rotate-90" viewbox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+<!-- Background Circle -->
+<path class="text-slate-200 dark:text-slate-700" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+<!-- Progress Circle -->
+<path class="text-risk-high drop-shadow-[0_0_10px_rgba(239,68,68,0.5)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="78, 100" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-5xl font-bold tracking-tight text-slate-900 dark:text-white">78%</span>
+<span class="mt-1 rounded-full bg-risk-high/10 px-2 py-0.5 text-xs font-medium text-risk-high">High Risk</span>
+</div>
+</div>
+<p class="mt-6 text-center text-sm text-slate-500 dark:text-slate-400 max-w-[260px]">
+                    Risk score has increased by <span class="text-risk-high font-bold">12%</span> in the last 4 weeks. Critical attention recommended.
+                </p>
+</section>
+<!-- Key Metrics Stats -->
+<section class="hide-scrollbar flex gap-3 overflow-x-auto pb-2">
+<!-- Stat 1 -->
+<div class="min-w-[120px] flex-1 flex flex-col items-start gap-2 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-slate-200 dark:border-slate-800/50 shadow-sm">
+<div class="flex items-center gap-2">
+<div class="flex size-8 items-center justify-center rounded-lg bg-risk-med/10 text-risk-med">
+<span class="material-symbols-outlined" style="font-size: 20px;">school</span>
+</div>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">GPA</span>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">2.4</p>
+<div class="flex items-center gap-1 text-xs text-risk-med">
+<span class="material-symbols-outlined" style="font-size: 14px;">trending_down</span>
+<span>-0.3</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="min-w-[120px] flex-1 flex flex-col items-start gap-2 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-slate-200 dark:border-slate-800/50 shadow-sm">
+<div class="flex items-center gap-2">
+<div class="flex size-8 items-center justify-center rounded-lg bg-risk-high/10 text-risk-high">
+<span class="material-symbols-outlined" style="font-size: 20px;">event_busy</span>
+</div>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Absence</span>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">12</p>
+<div class="flex items-center gap-1 text-xs text-risk-high">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span>
+<span>Critical</span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="min-w-[120px] flex-1 flex flex-col items-start gap-2 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-slate-200 dark:border-slate-800/50 shadow-sm">
+<div class="flex items-center gap-2">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined" style="font-size: 20px;">assignment_turned_in</span>
+</div>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Tasks</span>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">85%</p>
+<div class="flex items-center gap-1 text-xs text-risk-low">
+<span class="material-symbols-outlined" style="font-size: 14px;">check_circle</span>
+<span>Good</span>
+</div>
+</div>
+</section>
+<!-- Attendance Chart -->
+<section class="flex flex-col gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-5 border border-slate-200 dark:border-slate-800/50 shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Attendance Trend</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Last 12 Weeks</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="flex h-2 w-2 rounded-full bg-slate-400"></span>
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400">Avg: 65%</span>
+</div>
+</div>
+<div class="relative h-48 w-full">
+<!-- Simple SVG Chart representation -->
+<svg class="h-full w-full overflow-visible" preserveaspectratio="none" viewbox="0 0 100 50">
+<!-- Gradient Definition -->
+<defs>
+<lineargradient id="attendanceGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#135bec" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#135bec" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line opacity="0.3" stroke="#334155" stroke-dasharray="2" stroke-width="0.2" x1="0" x2="100" y1="0" y2="0"></line>
+<line opacity="0.3" stroke="#334155" stroke-dasharray="2" stroke-width="0.2" x1="0" x2="100" y1="25" y2="25"></line>
+<line opacity="0.3" stroke="#334155" stroke-dasharray="2" stroke-width="0.2" x1="0" x2="100" y1="50" y2="50"></line>
+<!-- The Chart Line (Simulating decline) -->
+<!-- Points: W1(90%), W3(85%), W6(80%), W9(60%), W12(55%) -->
+<path d="M0,5 Q20,10 40,15 T70,35 T100,38 L100,50 L0,50 Z" fill="url(#attendanceGradient)"></path>
+<path d="M0,5 Q20,10 40,15 T70,35 T100,38" fill="none" stroke="#135bec" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<!-- Data Points -->
+<circle class="dark:stroke-surface-dark stroke-white" cx="0" cy="5" fill="#135bec" r="2" stroke-width="1"></circle>
+<circle class="dark:stroke-surface-dark stroke-white" cx="40" cy="15" fill="#135bec" r="2" stroke-width="1"></circle>
+<circle class="dark:stroke-surface-dark stroke-white" cx="70" cy="35" fill="#EF4444" r="2" stroke-width="1"></circle>
+<circle class="dark:stroke-surface-dark stroke-white" cx="100" cy="38" fill="#EF4444" r="2" stroke-width="1"></circle>
+</svg>
+</div>
+<div class="flex justify-between text-[10px] font-medium text-slate-400 uppercase tracking-wider">
+<span>Week 1</span>
+<span>Week 6</span>
+<span>Week 12</span>
+</div>
+</section>
+<!-- Academic Performance Bar Chart -->
+<section class="flex flex-col gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-5 border border-slate-200 dark:border-slate-800/50 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-base font-bold text-slate-900 dark:text-white">Academic Performance</h3>
+<div class="flex gap-3">
+<div class="flex items-center gap-1.5">
+<span class="h-2 w-2 rounded-full bg-primary"></span>
+<span class="text-[10px] text-slate-500 dark:text-slate-400">Exam</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="h-2 w-2 rounded-full bg-purple-500"></span>
+<span class="text-[10px] text-slate-500 dark:text-slate-400">Assign.</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4 h-40 items-end">
+<!-- Math -->
+<div class="flex flex-col gap-2 h-full justify-end group cursor-pointer">
+<div class="flex h-full items-end justify-center gap-1">
+<div class="w-3 rounded-t-sm bg-primary transition-all group-hover:bg-primary/80" style="height: 45%;"></div> <!-- Low Exam -->
+<div class="w-3 rounded-t-sm bg-purple-500 transition-all group-hover:bg-purple-500/80" style="height: 80%;"></div> <!-- High Assign -->
+</div>
+<p class="text-center text-xs font-medium text-slate-500 dark:text-slate-400">Math</p>
+</div>
+<!-- Physics -->
+<div class="flex flex-col gap-2 h-full justify-end group cursor-pointer">
+<div class="flex h-full items-end justify-center gap-1">
+<div class="w-3 rounded-t-sm bg-primary transition-all group-hover:bg-primary/80" style="height: 60%;"></div>
+<div class="w-3 rounded-t-sm bg-purple-500 transition-all group-hover:bg-purple-500/80" style="height: 75%;"></div>
+</div>
+<p class="text-center text-xs font-medium text-slate-500 dark:text-slate-400">Physics</p>
+</div>
+<!-- CS101 -->
+<div class="flex flex-col gap-2 h-full justify-end group cursor-pointer">
+<div class="flex h-full items-end justify-center gap-1">
+<div class="w-3 rounded-t-sm bg-primary transition-all group-hover:bg-primary/80" style="height: 85%;"></div>
+<div class="w-3 rounded-t-sm bg-purple-500 transition-all group-hover:bg-purple-500/80" style="height: 90%;"></div>
+</div>
+<p class="text-center text-xs font-medium text-slate-500 dark:text-slate-400">CS101</p>
+</div>
+</div>
+</section>
+<!-- Risk Factors List -->
+<section class="flex flex-col gap-4">
+<h3 class="px-1 text-base font-bold text-slate-900 dark:text-white">Risk Factors</h3>
+<div class="flex flex-col gap-2">
+<!-- Factor 1: High -->
+<div class="flex items-center gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-l-4 border-slate-200 border-l-risk-high dark:border-slate-800/50 shadow-sm">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-risk-high/10 text-risk-high">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Tuition Payment Delay</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Outstanding balance &gt; 30 days</p>
+</div>
+<span class="rounded bg-risk-high/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-risk-high">High</span>
+</div>
+<!-- Factor 2: Medium -->
+<div class="flex items-center gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-l-4 border-slate-200 border-l-risk-med dark:border-slate-800/50 shadow-sm">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-risk-med/10 text-risk-med">
+<span class="material-symbols-outlined">family_restroom</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-900 dark:text-white">First Generation Student</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Demographic risk correlation</p>
+</div>
+<span class="rounded bg-risk-med/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-risk-med">Med</span>
+</div>
+<!-- Factor 3: Low -->
+<div class="flex items-center gap-4 rounded-xl bg-surface-light dark:bg-surface-dark p-4 border border-l-4 border-slate-200 border-l-slate-400 dark:border-slate-800/50 shadow-sm opacity-80">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300">
+<span class="material-symbols-outlined">commute</span>
+</div>
+<div class="flex-1">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Long Commute</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Distance &gt; 20 miles</p>
+</div>
+<span class="rounded bg-slate-100 dark:bg-slate-700 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-300">Low</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Fixed Bottom Action Bar -->
+<div class="fixed bottom-0 z-40 w-full max-w-md bg-surface-light/90 dark:bg-surface-dark/90 p-4 backdrop-blur-lg border-t border-slate-200 dark:border-slate-800">
+<div class="flex gap-3">
+<button class="flex-1 flex h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-transparent text-slate-700 dark:text-white text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+                    Message
+                </button>
+<button class="flex-1 flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-white text-sm font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 transition-colors">
+<span class="material-symbols-outlined text-[20px]">flag</span>
+                    Flag for Review
+                </button>
+</div>
+</div>
+</div>
+</body></html>
